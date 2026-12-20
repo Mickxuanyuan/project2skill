@@ -8,6 +8,8 @@ Discover. Rebuild. Turn it into a Skill.
 
 ## 先看效果 · 《把雨带回家》
 
+**[在线阅读互动绘本 →](https://mickxuanyuan.github.io/project2skill/storybook/)**　点「开始听故事」连续播放，或选「自己翻一翻」自由探索。
+
 ![三维纸雕书第十页，弯弯和妹妹面前摆着铁盆、花盆和大叶子](skills/popup-storybook/assets/previews/play.png)
 
 点铁盆听见「叮」，点花盆听见「咚」，再摸摸叶子，沙啦啦。孩子按顺序敲完，书里就下一场小雨。

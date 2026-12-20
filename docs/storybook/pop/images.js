@@ -1,0 +1,1 @@
+﻿const atlas={"set0":"set0.webp","a2":"a2.webp","set2":"set2.webp","a6":"a6.webp","a0":"a0.webp","a7":"a7.webp","set1":"set1.webp","set3":"set3.webp","a4":"a4.webp","a8":"a8.webp","a5":"a5.webp","a3":"a3.webp","a1":"a1.webp"}

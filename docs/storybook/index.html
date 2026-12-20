@@ -1,0 +1,26 @@
+﻿<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把雨带回家 · 弯弯口袋铺 | Project2Skill</title>
+<meta name="description" content="和小穿山甲弯弯一起收集雨声。12 页原创 3D 互动有声绘本，点铁盆、花盆和叶子，给妹妹下一场雨。">
+<meta property="og:image" content="https://mickxuanyuan.github.io/project2skill/storybook/art/3.webp">
+<link rel="preload" href="art/3.webp" as="image">
+<link rel="stylesheet" href="rain.css"><link rel="stylesheet" href="pop/book.css"><link rel="stylesheet" href="site.css"></head>
+<body>
+<dialog id="cover" aria-labelledby="title">
+<div class="jacket">
+<img src="art/3.webp" alt="小穿山甲弯弯笑着在雨中奔跑，月牙口袋里装满了雨水">
+<div class="intro"><div class="series">弯弯口袋铺　·　第一册</div>
+<h2 id="title">把雨带回家</h2>
+<p>一只口袋，能装下雨的声音吗？<br>跟弯弯一起，给妹妹下一场雨。</p>
+<button id="begin" autofocus>▶　开始听故事</button><button id="quiet">自己翻一翻</button>
+<div class="info">3D 互动绘本　 /　12 页　 /　约 3 分钟</div></div>
+</div></dialog>
+<header><button id="home">‹ 封面</button><span>弯弯口袋铺　 /　 把雨带回家</span><select id="toc" aria-label="故事目录"></select><button id="mode" disabled>载入中</button></header>
+<section id="theatre"><canvas id="world" aria-label="立体绘本，拖动可旋转视角"></canvas><div id="tools"><button id="farther" aria-label="缩小">−</button><button id="center">视角复位</button><button id="closer" aria-label="放大">＋</button></div><div id="help">拖动画面转动视角 · 从书角向内划翻页</div><div id="cue"></div></section><main>
+<div id="art"><img id="picture" alt=""><div id="drops"></div><div id="notes"></div></div>
+<article><small id="folio"></small><h1></h1><div id="lines"></div><aside></aside></article>
+</main>
+<footer><button id="back" aria-label="上一页">‹</button><button id="play">▶　听故事</button><button id="forward" aria-label="下一页">›</button><button id="auto" aria-pressed="true">连播开</button></footer>
+<input id="seek" aria-label="当前页播放进度" type="range" min="0" max="1000" value="0">
+<script src="book.js"></script><script src="rain.js"></script><script src="pop/three.min.js"></script><script src="pop/art.js"></script><script src="pop/images.js"></script><script src="pop/book.js"></script><script src="pop/init.js"></script></body></html>
