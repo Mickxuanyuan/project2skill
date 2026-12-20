@@ -1,6 +1,8 @@
-# 项目复现 Skills
+# Project2Skill · AI 项目复现计划
 
-把发现的好项目，做成别人换个题材也能用的 AI 技能。
+**发现好项目，复现它，把它变成人人可用的 Skill。**
+
+Discover. Rebuild. Turn it into a Skill.
 
 如果你想做一本书，从下面的绘本 Skill 开始。如果你想把一个新发现做成 Skill，先看[待复现清单](inbox/待复现.md)和[制作约定](AGENTS.md)。
 
