@@ -1,0 +1,19 @@
+{
+  "title": "互动立体有声绘本",
+  "source": "https://github.com/BinyangChen/36ji-storybook",
+  "version": "1.1.0",
+  "status": "ready",
+  "files": [
+    "SKILL.md",
+    "assets/story.json",
+    "agents/openai.yaml",
+    "references/build.md",
+    "scripts/assemble.py",
+    "assets/previews/open.png",
+    "assets/previews/play.png",
+    "references/preview.md"
+  ],
+  "verified": "以小栗的回声模板检查两段录音的合并、停顿和异常输入。",
+  "limits": "自动测试只覆盖音频工具。完整成书需另行制作插图、声音与阅读器。",
+  "preview": "assets/previews/play.png"
+}

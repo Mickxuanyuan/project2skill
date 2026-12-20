@@ -1,0 +1,4 @@
+interface:
+  display_name: "互动立体有声绘本"
+  short_description: "把原创故事做成能翻页、能点按、能听角色讲故事的立体纸雕绘本"
+  default_prompt: "请用 $popup-storybook 把我的故事做成可离线阅读的互动立体有声绘本。"

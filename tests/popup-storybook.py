@@ -1,0 +1,29 @@
+"""独立于原绘本工程，用标准库在解压目录外构造输入。"""
+import json, subprocess, sys, wave
+from pathlib import Path
+
+skill = Path(sys.argv[1])
+sample = Path.cwd() / "sample"
+(sample/"takes").mkdir(parents=True)
+story = sample/"story.json"
+story.write_bytes((skill/"assets/story.json").read_bytes())
+
+def tone(name, rate, n):
+    with wave.open(str(sample/"takes"/name), "wb") as f:
+        f.setparams((1,2,rate,0,"NONE","NONE"))
+        f.writeframes(b"".join((n if i%100<50 else -n).to_bytes(2,"little",signed=True) for i in range(rate)))
+
+cmd = [sys.executable,str(skill/"scripts/assemble.py"),str(story)]
+tone("call.wav",24000,500)
+tone("echo.wav",24000,200)
+subprocess.run(cmd+["ok"],check=True)
+page=json.loads(Path("ok/book.js").read_text(encoding="utf8").split("=",1)[1])[0]
+assert page["times"]==[0,1.65] and page["speakers"]==["小栗","回声"]
+with wave.open("ok/audio/p1.wav","rb") as f:
+    assert f.getnframes()==85200
+    assert any(f.readframes(24000)) and not any(f.readframes(15600))
+    assert any(f.readframes(24000)) and not any(f.readframes(21600))
+tone("echo.wav",16000,200)
+bad=subprocess.run(cmd+["bad"],capture_output=True)
+assert bad.returncode and b"24 kHz" in bad.stderr and not Path("bad/book.js").exists()
+print("Timeline, silence and invalid sample rate: PASS")
