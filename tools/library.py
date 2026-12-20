@@ -69,7 +69,7 @@ def package(key, release):
                 if src.suffix.lower() not in {".png",".wav"}:
                     text = data.decode("utf-8-sig").replace("\r\n", "\n")
                     data = text.encode("utf-8")
-                    require(not re.search(r"待填写|TODO|[A-Za-z]:[\\/]|/Users/|/home/|sk-[A-Za-z0-9_-]{24,}", text), "发现占位符或疑似私有信息 "+name)
+                    require(not re.search(r"待填写|TODO|(?<![A-Za-z])[A-Za-z]:[\\/]|/Users/|/home/|sk-[A-Za-z0-9_-]{24,}", text), "发现占位符或疑似私有信息 "+name)
                 info = zipfile.ZipInfo(key+"/"+name)
                 info.create_system = 3
                 z.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED)

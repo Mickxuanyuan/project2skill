@@ -27,3 +27,19 @@ tone("echo.wav",16000,200)
 bad=subprocess.run(cmd+["bad"],capture_output=True)
 assert bad.returncode and b"24 kHz" in bad.stderr and not Path("bad/book.js").exists()
 print("Timeline, silence and invalid sample rate: PASS")
+reader = skill/"scripts/build.py"
+example = skill/"example/story.json"
+subprocess.run([sys.executable,str(reader),str(example),"reader"],check=True)
+assert Path("reader/index.html").is_file() and Path("reader/clip0.wav").is_file()
+doc = json.loads(example.read_text(encoding="utf8"))
+doc["pages"]=[dict(name="Morning", lines=["Hello"],layers=[["set0",0,-2,3],["cup",1,1,1]],sequence=["cup","cup"])]
+doc["images"]={"set0":"set0.png"}
+doc.pop("sounds")
+local = Path("small.json")
+Path("set0.png").write_bytes((example.parent/"set0.png").read_bytes())
+local.write_text(json.dumps(doc))
+subprocess.run([sys.executable,str(reader),str(local),"silent"],check=True)
+assert "Morning" in Path("silent/data.js").read_text(encoding="utf8")
+doc["pages"][0]["sequence"]=["missing"]
+local.write_text(json.dumps(doc))
+assert subprocess.run([sys.executable,str(reader),str(local),"invalid"],capture_output=True).returncode!=0
